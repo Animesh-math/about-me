@@ -24,8 +24,8 @@ layout: default
     </div>
 
     <figure class="hero__figure" data-enter style="--enter:2">
-      {% comment %} Phase 2: add data-module="..." to replace the static figure with a live simulation. {% endcomment %}
-      <div class="hero__canvas">
+      {% comment %} The static SVG is the fallback; assets/js/modules/advection-diffusion.js animates it. {% endcomment %}
+      <div class="hero__canvas" data-module="advection-diffusion">
         {% include hero-figure.svg %}
       </div>
       <div class="hero__ticks" aria-hidden="true"><span></span><span></span><span></span><span></span></div>

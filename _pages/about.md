@@ -4,7 +4,7 @@ title: "About Me"
 layout: home
 author_profile: true
 hero_lede: "I work on PDE-constrained optimization, inverse problems, and scientific computing, with a particular interest in numerical methods and uncertainty in mathematical models."
-hero_caption: "Steady advection–diffusion from three point sources: streamlines of \\(\\mathbf{u}\\) and level sets of the concentration \\(c\\), solving \\(-\\kappa\\Delta c + \\mathbf{u}\\cdot\\nabla c = f\\)."
+hero_caption: "Advection–diffusion from three pulsing point sources, solving \\(\\partial_t c + \\mathbf{u}\\cdot\\nabla c = \\kappa\\Delta c + f\\). Contours show the concentration \\(c\\) and particles trace the flow \\(\\mathbf{u}\\). Click to release dye."
 redirect_from: 
   - /about/
   - /about.html

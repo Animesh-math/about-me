@@ -151,6 +151,14 @@ The summary line and the figure caption are front matter in `about.md` (`hero_le
 - **Hero text** (`hero_lede` in `_pages/about.md`): "I work on PDE-constrained optimization, inverse problems, and scientific computing, with a particular interest in numerical methods and uncertainty in mathematical models."
 - **About section:** rewritten as six new paragraphs (advisor and background, research, interests, visualization, guitar and hobbies, chalkboards).
 
+### Animated hero (pulled forward from Phase 2)
+
+- **`assets/js/modules/advection-diffusion.js`** is a real-time solver of ∂ₜc + u·∇c = κΔc + f on a 150 × 130 grid. Advection is semi-Lagrangian and diffusion is explicit, with κ = 0.0025 and Δt = 0.0025. It uses the same flow and sources as the static figure, with gently breathing eddies and pulsing sources.
+- **Drawing:** a concentration haze, contour lines computed with marching squares, tracer particles moving along u with fading trails, and pulsing source markers. A click releases a puff of dye.
+- **Behaviour:** it spins up behind the static figure, then cross-fades in. It pauses when off-screen or when the tab is hidden, and it follows the theme colours. Reduced-motion visitors and anyone without JavaScript keep the static SVG.
+- **Wiring:** `data-module="advection-diffusion"` on `.hero__canvas` in `_layouts/home.html`; CSS in `_sass/cm/_home.scss`; caption updated in `_pages/about.md`.
+- **Checked in Node with a stubbed DOM:** stable over 900 frames with no NaNs. About 2.8 ms per frame for the simulation and contours (the canvas drawing itself isn't included in that time).
+
 ---
 
 ## Next steps

@@ -102,6 +102,23 @@
   }
 }
 
+/* Live simulation layers (assets/js/modules/advection-diffusion.js) */
+.hero__live {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 1.2s var(--ease);
+}
+.hero__canvas.is-live {
+  cursor: crosshair;
+  touch-action: manipulation;
+  .hero__live { opacity: 1; }
+  .hf-contours, .hf-sources, .hf-quiver { opacity: 0; }
+}
+.hf-contours, .hf-sources, .hf-quiver { transition: opacity 1.2s var(--ease); }
+
 /* Hero illustration colours follow the theme */
 .hero-figure__svg {
   .hf-grid line { stroke: var(--fig-grid); stroke-width: 1; }
