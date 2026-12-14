@@ -1,11 +1,11 @@
 ---
 title: "Adjoint-Based Identification of Multiple Sources in Urban Advection–Diffusion Systems"
 collection: publications
-category: ongoing
+category: under_review
 permalink: /publication/2026-adjoint-multisource-identification
 excerpt: 'A direct, nonconvex optimization approach for identifying multiple sources in advection–diffusion systems, with a robust initialization strategy and applications in complex urban geometries.'
 date: 2026-07-01
-venue: 'In preparation'
+venue: 'Submitted (2026)'
 coauthors: 'F. Airaudo and <a href="https://math.gmu.edu/~hantil/">H. Antil</a>'
 ---
 
