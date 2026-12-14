@@ -1,0 +1,40 @@
+/* ==========================================================================
+   MIXINS
+   ========================================================================== */
+
+/* Animated underline: a faint resting rule, swept by a solid one on hover. */
+@mixin link-underline {
+  background-image:
+    linear-gradient(currentColor, currentColor),
+    linear-gradient(var(--accent-line), var(--accent-line));
+  background-size: 0% 1px, 100% 1px;
+  background-position: 0 100%, 0 100%;
+  background-repeat: no-repeat;
+  padding-bottom: 1px;
+  transition: background-size var(--dur) var(--ease), color var(--dur) var(--ease);
+
+  &:hover,
+  &:focus-visible { background-size: 100% 1px, 100% 1px; }
+}
+
+/* Underline that only appears on hover (navigation, footer, meta links). */
+@mixin link-sweep {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size var(--dur) var(--ease), color var(--dur) var(--ease);
+
+  &:hover,
+  &:focus-visible { background-size: 100% 1px; }
+}
+
+/* Faint coordinate grid that fades out towards the edges. */
+@mixin coordinate-grid($cell: 40px, $mask: radial-gradient(ellipse 70% 60% at 50% 40%, #000 30%, transparent 75%)) {
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: $cell $cell;
+  -webkit-mask-image: $mask;
+  mask-image: $mask;
+}

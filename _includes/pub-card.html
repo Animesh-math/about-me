@@ -1,0 +1,23 @@
+{% comment %}
+  Research card for one publication.
+  include.pub: the publication document
+{% endcomment %}
+{% include base_path %}
+{% assign p = include.pub %}
+<article class="card card--interactive pub-card reveal" itemscope itemtype="http://schema.org/ScholarlyArticle">
+  <div class="card__top">
+    {% include pub-status.html pub=p %}
+    {% unless p.category == 'ongoing' or p.category == 'under_review' %}<span class="card__year">{{ p.date | date: "%Y" }}</span>{% endunless %}
+  </div>
+  <h3 class="card__title" itemprop="headline">
+    <a class="card__stretch" href="{{ base_path }}{{ p.url }}">{{ p.title }}</a>
+  </h3>
+  {% if p.coauthors %}<p class="card__meta">with {{ p.coauthors | strip_html }}</p>{% endif %}
+  {% if p.venue %}<p class="card__meta">{% include pub-venue.html pub=p %}</p>{% endif %}
+  {% if p.paperurl or p.arxivurl %}
+  <div class="card__actions">
+    {% if p.paperurl %}<a class="btn btn--sm" href="{{ p.paperurl }}">Paper <span class="arrow arrow--ne" aria-hidden="true">↗</span></a>{% endif %}
+    {% if p.arxivurl %}<a class="btn btn--sm" href="{{ p.arxivurl }}">arXiv <span class="arrow arrow--ne" aria-hidden="true">↗</span></a>{% endif %}
+  </div>
+  {% endif %}
+</article>

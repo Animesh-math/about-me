@@ -1,0 +1,5 @@
+{% comment %}
+  Status label for a publication. Rendered only when the publication's
+  category exists in site.publication_category and defines a `label`.
+  include.pub: the publication document
+{% endcomment %}{% assign p = include.pub %}{% if p.category and site.publication_category[p.category].label %}<span class="status status--{{ p.category | replace: 'manuscripts', 'published' }}">{{ site.publication_category[p.category].label }}</span>{% endif %}

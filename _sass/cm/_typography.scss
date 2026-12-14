@@ -1,0 +1,163 @@
+/* ==========================================================================
+   TYPOGRAPHY — hierarchy, prose, code, tables, figures, mathematics
+   ========================================================================== */
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  color: var(--heading);
+  font-weight: 600;
+  line-height: var(--lh-heading);
+  letter-spacing: -0.015em;
+  margin: 0;
+  text-wrap: balance;
+}
+
+h1 { font-size: var(--fs-h1); letter-spacing: var(--tracking-display); line-height: 1.1; }
+h2 { font-size: var(--fs-h2); }
+h3 { font-size: var(--fs-h3); }
+h4 { font-size: var(--fs-h4); }
+h5, h6 { font-size: 1rem; }
+
+p { margin: 0; }
+
+strong, b { font-weight: 600; color: var(--heading); }
+em, i { font-style: italic; }
+small { font-size: var(--fs-small); }
+
+/* Small technical label: used sparingly (eyebrows, figure captions, dates). */
+.label {
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  font-weight: 500;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+
+.lede {
+  font-size: var(--fs-lede);
+  line-height: 1.55;
+  color: var(--text-2);
+  max-width: 38ch;
+  text-wrap: pretty;
+}
+
+.muted { color: var(--text-2); }
+
+/* --------------------------------------------------------------------------
+   Prose: long-form Markdown content
+   -------------------------------------------------------------------------- */
+.prose {
+  max-width: var(--measure);
+  color: var(--text);
+  text-wrap: pretty;
+  overflow-wrap: break-word;
+
+  > * + * { margin-top: 1.15em; }
+
+  h1, h2, h3, h4 { scroll-margin-top: calc(var(--nav-height) + var(--space-5)); }
+  h1 { font-size: var(--fs-h2); margin-top: 2.2em; }
+  h2 { font-size: calc(var(--fs-h2) * 0.85); margin-top: 2.1em; }
+  h3 { font-size: var(--fs-h3); margin-top: 1.8em; }
+  h4 { font-size: var(--fs-h4); margin-top: 1.6em; }
+  > h1:first-child, > h2:first-child, > h3:first-child { margin-top: 0; }
+  h1 + *, h2 + *, h3 + *, h4 + * { margin-top: 0.6em; }
+
+  a:not(.btn) { @include link-underline; }
+
+  ul, ol { padding-left: 1.35em; }
+  li + li { margin-top: 0.4em; }
+  li > ul, li > ol { margin-top: 0.4em; }
+  ul li::marker { color: var(--accent); }
+  ol li::marker { color: var(--text-3); font-family: var(--font-mono); font-size: 0.9em; }
+
+  blockquote {
+    margin-left: 0;
+    margin-right: 0;
+    padding: var(--space-2) 0 var(--space-2) var(--space-5);
+    border-left: 2px solid var(--accent-line);
+    color: var(--text-2);
+    font-style: italic;
+  }
+
+  img, video { border-radius: var(--radius-md); }
+
+  figure { margin-left: 0; margin-right: 0; }
+  figcaption {
+    margin-top: var(--space-3);
+    font-size: var(--fs-small);
+    color: var(--text-2);
+  }
+
+  hr { margin: var(--space-7) 0; }
+
+  dl dt { font-weight: 600; color: var(--heading); }
+  dl dd { margin-left: 0; color: var(--text-2); }
+}
+
+/* --------------------------------------------------------------------------
+   Code
+   -------------------------------------------------------------------------- */
+code, kbd, samp, pre {
+  font-family: var(--font-mono);
+  font-size: 0.875em;
+}
+
+:not(pre) > code {
+  padding: 0.12em 0.4em;
+  border-radius: 5px;
+  background: var(--accent-soft);
+  color: var(--text);
+  border: 1px solid var(--line);
+}
+
+pre {
+  margin: 0;
+  padding: var(--space-5);
+  overflow-x: auto;
+  border-radius: var(--radius-md);
+  background: var(--code-bg);
+  color: var(--code-text);
+  border: 1px solid var(--line);
+  line-height: 1.6;
+  code { background: none; border: 0; padding: 0; font-size: inherit; }
+}
+
+/* --------------------------------------------------------------------------
+   Tables (scroll horizontally on narrow screens)
+   -------------------------------------------------------------------------- */
+table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+  font-size: var(--fs-small);
+  font-variant-numeric: tabular-nums;
+}
+th, td {
+  padding: var(--space-3) var(--space-4);
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+th {
+  font-family: var(--font-display);
+  font-weight: 600;
+  color: var(--heading);
+  border-bottom-color: var(--line-strong);
+}
+tbody tr:hover { background: var(--accent-soft); }
+
+/* --------------------------------------------------------------------------
+   Mathematics (MathJax 3, CommonHTML output)
+   -------------------------------------------------------------------------- */
+mjx-container { color: inherit; }
+mjx-container[display="true"] {
+  display: block;
+  margin: 1.4em 0 !important;
+  padding: var(--space-1) 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  max-width: 100%;
+}
+mjx-container:not([display="true"]) { white-space: nowrap; }

@@ -1,0 +1,21 @@
+{% include base_path %}
+<footer class="site-footer" role="contentinfo">
+  <div class="container">
+    <div class="site-footer__top">
+      <div class="site-footer__brand">
+        <a class="brand" href="{{ base_path }}/">{% include brand-mark.svg %}<span>{{ site.author.name }}</span></a>
+        <p>{{ site.author.bio }}{% if site.author.employer %} · {{ site.author.employer }}{% endif %}</p>
+      </div>
+      {% include social-links.html %}
+    </div>
+
+    <div class="site-footer__bottom">
+      <span>&copy; {{ site.time | date: '%Y' }} {{ site.author.name }} · Last updated {{ "now" | date: '%Y-%m-%d' }}</span>
+      <ul class="site-footer__links">
+        <li><a href="{{ base_path }}/sitemap/">Sitemap</a></li>
+        {% if site.atom_feed.hide != true %}<li><a href="{% if site.atom_feed.path %}{{ site.atom_feed.path }}{% else %}{{ base_path }}/feed.xml{% endif %}">Feed</a></li>{% endif %}
+        <li>Built with <a href="https://jekyllrb.com" rel="nofollow">Jekyll</a>, originally from <a href="https://github.com/academicpages/academicpages.github.io" rel="nofollow">AcademicPages</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>

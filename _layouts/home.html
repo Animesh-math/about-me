@@ -1,0 +1,106 @@
+---
+layout: default
+---
+
+{% include base_path %}
+{% assign author = site.author %}
+{% if author.avatar contains "://" %}{% assign avatar = author.avatar %}{% else %}{% assign avatar = author.avatar | prepend: "/images/" | prepend: base_path %}{% endif %}
+
+<!-- ============================================================ HERO -->
+<section class="hero" aria-labelledby="hero-name">
+  <div class="container hero__grid">
+    <div class="hero__text">
+      <p class="hero__intro" data-enter style="--enter:0">
+        <img class="hero__avatar" src="{{ avatar }}" alt="" width="40" height="40">
+        <span>{{ author.bio }}{% if author.employer %} · {{ author.employer }}{% endif %}</span>
+      </p>
+      <h1 class="hero__name" id="hero-name" data-enter style="--enter:1">{{ author.name }}</h1>
+      {% if page.hero_lede %}<p class="lede hero__lede" data-enter style="--enter:2">{{ page.hero_lede }}</p>{% endif %}
+      <div class="btn-row" data-enter style="--enter:3">
+        <a class="btn btn--primary" href="#research">Research <span class="arrow" aria-hidden="true">→</span></a>
+        <a class="btn" href="{{ base_path }}/cv/">Curriculum vitae</a>
+        {% if author.email %}<a class="btn btn--ghost" href="mailto:{{ author.email }}">Get in touch</a>{% endif %}
+      </div>
+    </div>
+
+    <figure class="hero__figure" data-enter style="--enter:2">
+      {% comment %} Phase 2: add data-module="..." to replace the static figure with a live simulation. {% endcomment %}
+      <div class="hero__canvas">
+        {% include hero-figure.svg %}
+      </div>
+      <div class="hero__ticks" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+      {% if page.hero_caption %}
+      <figcaption class="figure-frame__caption">
+        <span class="figure-frame__num">Fig. 1</span>
+        <span>{{ page.hero_caption }}</span>
+      </figcaption>
+      {% endif %}
+    </figure>
+  </div>
+</section>
+
+<!-- ============================================================ ABOUT -->
+<section class="section" aria-labelledby="about">
+  <div class="container">
+    {% include section-head.html index="01" title="About" id="about" %}
+    <div class="split">
+      <aside class="profile reveal" itemscope itemtype="http://schema.org/Person">
+        <figure class="figure-frame">
+          <div class="figure-frame__plate">
+            <img class="profile__photo" src="{{ avatar }}" alt="Portrait of {{ author.name }}" itemprop="image" loading="lazy" width="288" height="360">
+          </div>
+        </figure>
+        <h3 class="profile__name" itemprop="name">{{ author.name }}</h3>
+        {% if author.bio %}<p class="profile__role" itemprop="jobTitle">{{ author.bio }}</p>{% endif %}
+        <ul class="meta-list">
+          {% if author.employer %}<li><i class="fas fa-building-columns" aria-hidden="true"></i><span itemprop="affiliation">{{ author.employer }}</span></li>{% endif %}
+          {% if author.location %}<li><i class="fas fa-location-dot" aria-hidden="true"></i><span itemprop="homeLocation">{{ author.location }}</span></li>{% endif %}
+          {% if author.email %}<li><i class="fas fa-envelope" aria-hidden="true"></i><a href="mailto:{{ author.email }}" itemprop="email">{{ author.email }}</a></li>{% endif %}
+        </ul>
+        {% include social-links.html %}
+      </aside>
+
+      <div class="prose about-prose reveal">
+        {{ content }}
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========================================================= RESEARCH -->
+{% assign pubs = site.publications | sort: "date" | reverse %}
+{% if pubs.size > 0 %}
+<section class="section research" aria-labelledby="research">
+  <div class="container">
+    <span class="glyph" aria-hidden="true">∇</span>
+    {% include section-head.html index="02" title="Research" id="research" link="/publications/" link_text="All publications" %}
+    <div class="grid grid--3" data-reveal-group>
+      {% for p in pubs limit: 6 %}
+        {% include pub-card.html pub=p %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<!-- =========================================================== RECENT -->
+{% assign activity = site.talks | concat: site.teaching | sort: "date" | reverse %}
+{% if activity.size > 0 %}
+<section class="section" aria-labelledby="recent">
+  <div class="container container--narrow">
+    {% include section-head.html index="03" title="Talks &amp; teaching" id="recent" %}
+    <ol class="timeline" data-reveal-group>
+      {% for item in activity limit: 5 %}
+      <li class="timeline__item reveal">
+        <time class="timeline__date" datetime="{{ item.date | date_to_xmlschema }}">{{ item.date | date: "%b %Y" }}</time>
+        <div>
+          <p class="timeline__kind">{{ item.type | default: item.collection }}</p>
+          <h3 class="timeline__title"><a href="{{ base_path }}{{ item.url }}">{{ item.title }}</a></h3>
+          <p class="timeline__meta">{{ item.venue }}{% if item.location %} · {{ item.location }}{% endif %}</p>
+        </div>
+      </li>
+      {% endfor %}
+    </ol>
+  </div>
+</section>
+{% endif %}

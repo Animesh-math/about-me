@@ -1,43 +1,31 @@
 ---
+# Jekyll front matter: required for Sass processing
 ---
 
 /*
- * This file controls what is imported from /_sass
+ * The Computational Mathematician — site stylesheet
  *
- * Note that the files are processed in the order they are imported, so they are partly
-   sorted by the dependencies. Also, the first two lines of the file are required by Jekyll.
+ * _sass/cm/       design system (tokens → base → components → pages)
+ * _sass/vendor/   Font Awesome (icons only)
+ *
+ * Imports are processed in order; tokens and mixins must come first.
  */
 
 @import
-    "vendor/breakpoint/breakpoint",
+  "cm/tokens",
+  "cm/mixins",
+  "cm/fonts",
+  "cm/base",
+  "cm/typography",
+  "cm/layout",
+  "cm/components",
+  "cm/nav",
+  "cm/footer",
+  "cm/home",
+  "cm/legacy",
+  "cm/motion",
 
-    "themes",
-    "theme/default",
-    "theme/dark",
-
-    "include/mixins",
-    "vendor/susy/susy",
-
-    "layout/reset",
-    "layout/base",
-
-    "include/utilities",
-    "layout/tables",
-    "layout/buttons",
-    "layout/notices",
-    "layout/masthead",
-    "layout/navigation",
-    "layout/footer",
-    "syntax",
-
-    "layout/forms",
-
-    "layout/page",
-    "layout/archive",
-    "layout/sidebar",
-
-    "vendor/font-awesome/fontawesome",
-    "vendor/font-awesome/solid",
-    "vendor/font-awesome/brands",
-    "vendor/magnific-popup/magnific-popup"
+  "vendor/font-awesome/fontawesome",
+  "vendor/font-awesome/solid",
+  "vendor/font-awesome/brands"
 ;

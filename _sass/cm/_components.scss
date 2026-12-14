@@ -1,0 +1,354 @@
+/* ==========================================================================
+   COMPONENTS — buttons, cards, status, timeline, figure frame, links
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Buttons
+   -------------------------------------------------------------------------- */
+.btn {
+  --btn-bg: transparent;
+  --btn-fg: var(--heading);
+  --btn-border: var(--line-strong);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 44px;
+  padding: 0.6rem 1.15rem;
+  border: 1px solid var(--btn-border);
+  border-radius: var(--radius-pill);
+  background: var(--btn-bg);
+  color: var(--btn-fg);
+  font-family: var(--font-body);
+  font-size: var(--fs-small);
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color var(--dur) var(--ease),
+    border-color var(--dur) var(--ease),
+    color var(--dur) var(--ease),
+    transform var(--dur) var(--ease),
+    box-shadow var(--dur) var(--ease);
+
+  &:hover {
+    color: var(--btn-fg);
+    border-color: var(--accent-line);
+    background: var(--accent-soft);
+  }
+  &:active { transform: translateY(1px); }
+
+  .arrow { transition: transform var(--dur) var(--ease); }
+  &:hover .arrow { transform: translateX(3px); }
+  &:hover .arrow--ne { transform: translate(2px, -2px); }
+
+  svg, i { width: 16px; height: 16px; flex: none; }
+
+  &--primary {
+    --btn-bg: var(--accent);
+    --btn-fg: var(--accent-ink);
+    --btn-border: var(--accent);
+    font-weight: 600;
+    &:hover {
+      background: var(--accent-strong);
+      border-color: var(--accent-strong);
+      box-shadow: 0 8px 24px -10px var(--accent-line);
+    }
+  }
+
+  &--ghost {
+    --btn-border: transparent;
+    --btn-fg: var(--text-2);
+    &:hover { --btn-fg: var(--heading); border-color: var(--line); }
+  }
+
+  &--sm { min-height: 34px; padding: 0.35rem 0.85rem; font-size: var(--fs-xs); }
+}
+
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+/* Text link with an animated underline, for use outside .prose */
+.link-u { @include link-underline; }
+
+/* --------------------------------------------------------------------------
+   Cards
+   -------------------------------------------------------------------------- */
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--pad-card);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  transition:
+    transform var(--dur) var(--ease),
+    border-color var(--dur) var(--ease),
+    box-shadow var(--dur) var(--ease);
+  min-width: 0;
+
+  &--interactive:hover,
+  &--interactive:focus-within {
+    transform: translateY(-3px);
+    border-color: var(--accent-line);
+    box-shadow: var(--shadow-lift);
+  }
+
+  &__title {
+    font-size: var(--fs-h3);
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+    overflow-wrap: break-word;
+    hyphens: auto;
+    a { color: inherit; }
+    a:hover { color: var(--accent); }
+  }
+
+  &__meta {
+    color: var(--text-2);
+    font-size: var(--fs-small);
+    line-height: 1.55;
+  }
+
+  &__body { color: var(--text-2); font-size: var(--fs-small); }
+
+  &__actions {
+    margin-top: auto;
+    padding-top: var(--space-2);
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
+  /* Stretch the title link over the whole card, keeping inner buttons clickable */
+  &__stretch::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+  }
+  &__actions { position: relative; z-index: 1; }
+}
+
+/* --------------------------------------------------------------------------
+   Publication status (only rendered when the category metadata provides it)
+   -------------------------------------------------------------------------- */
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  color: var(--text-2);
+
+  &::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: currentColor;
+  }
+  &--published { color: var(--accent); }
+  &--under_review { color: var(--amber); }
+  &--ongoing { color: var(--text-3); }
+  &--ongoing::before { background: transparent; border: 1.5px solid currentColor; }
+}
+
+.card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+.card__year {
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  color: var(--text-3);
+}
+
+/* --------------------------------------------------------------------------
+   Timeline (talks, teaching, activity)
+   -------------------------------------------------------------------------- */
+.timeline {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  position: relative;
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0.6rem;
+    bottom: 0.6rem;
+    left: 5px;
+    width: 1px;
+    background: linear-gradient(180deg, var(--line-strong), var(--line) 85%, transparent);
+  }
+}
+
+.timeline__item {
+  position: relative;
+  padding-left: var(--space-7);
+  padding-bottom: var(--space-6);
+  &:last-child { padding-bottom: 0; }
+
+  &::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.55rem;
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 1.5px solid var(--accent);
+    transition: background-color var(--dur) var(--ease), transform var(--dur) var(--ease);
+  }
+  &:hover::before { background: var(--accent); transform: scale(1.15); }
+
+  @include up($bp-sm) {
+    display: grid;
+    grid-template-columns: 7.5rem minmax(0, 1fr);
+    gap: var(--space-5);
+  }
+}
+
+.timeline__date {
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  color: var(--text-3);
+  padding-top: 0.35rem;
+  white-space: nowrap;
+}
+.timeline__kind {
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  color: var(--accent);
+  margin-bottom: var(--space-1);
+}
+.timeline__title {
+  font-size: 1.125rem;
+  line-height: 1.35;
+  a { color: inherit; @include link-sweep; }
+  a:hover { color: var(--accent); }
+}
+.timeline__meta { margin-top: var(--space-1); color: var(--text-2); font-size: var(--fs-small); }
+
+/* --------------------------------------------------------------------------
+   Figure frame: a scientific-figure container with corner ticks + caption.
+   Used for the portrait, the hero illustration, and future visualisations.
+   -------------------------------------------------------------------------- */
+.figure-frame {
+  position: relative;
+  margin: 0;
+
+  &__plate {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--line);
+    background: var(--bg-deep);
+  }
+
+  /* corner ticks */
+  &__plate::before,
+  &__plate::after {
+    content: "";
+    position: absolute;
+    z-index: 2;
+    width: 14px;
+    height: 14px;
+    pointer-events: none;
+    border-color: var(--accent-line);
+    border-style: solid;
+  }
+  &__plate::before { top: 8px; left: 8px; border-width: 1px 0 0 1px; }
+  &__plate::after { bottom: 8px; right: 8px; border-width: 0 1px 1px 0; }
+
+  &__caption {
+    display: flex;
+    gap: var(--space-3);
+    margin-top: var(--space-3);
+    font-size: var(--fs-xs);
+    line-height: 1.5;
+    color: var(--text-3);
+  }
+  &__num {
+    flex: none;
+    font-family: var(--font-mono);
+    color: var(--text-2);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Social / contact links
+   -------------------------------------------------------------------------- */
+.social {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: 0.4rem 0.8rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-pill);
+    color: var(--text-2);
+    font-size: var(--fs-xs);
+    font-weight: 500;
+    transition: color var(--dur) var(--ease), border-color var(--dur) var(--ease), background-color var(--dur) var(--ease);
+    &:hover { color: var(--heading); border-color: var(--accent-line); background: var(--accent-soft); }
+  }
+  i, svg { width: 15px; font-size: 14px; text-align: center; }
+}
+
+.meta-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-2);
+  color: var(--text-2);
+  font-size: var(--fs-small);
+
+  li { display: flex; align-items: flex-start; gap: var(--space-3); }
+  i { width: 16px; margin-top: 0.3em; color: var(--text-3); text-align: center; font-size: 13px; }
+  a { color: var(--text-2); @include link-sweep; }
+  a:hover { color: var(--accent); }
+}
+
+/* --------------------------------------------------------------------------
+   Decorative mathematical glyph (one per section at most)
+   -------------------------------------------------------------------------- */
+.glyph {
+  position: absolute;
+  z-index: -1;
+  font-family: var(--font-display);
+  font-weight: 300;
+  line-height: 1;
+  color: var(--glyph);
+  pointer-events: none;
+  user-select: none;
+}
+
+/* --------------------------------------------------------------------------
+   Empty state
+   -------------------------------------------------------------------------- */
+.empty {
+  padding: var(--space-6);
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--radius-lg);
+  color: var(--text-2);
+}

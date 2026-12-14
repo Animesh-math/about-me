@@ -1,0 +1,19 @@
+{% comment %}
+  Contact / profile links from site.author. Only fields that are set render.
+  include.class: extra class on the <ul> (default "social")
+{% endcomment %}
+{% assign author = site.author %}
+<ul class="{{ include.class | default: 'social' }}">
+  {% if author.email %}<li><a href="mailto:{{ author.email }}"><i class="fas fa-envelope" aria-hidden="true"></i>Email</a></li>{% endif %}
+  {% if author.googlescholar %}<li><a href="{{ author.googlescholar }}" rel="me"><i class="ai ai-google-scholar" aria-hidden="true"></i>Google Scholar</a></li>{% endif %}
+  {% if author.arxiv %}<li><a href="{{ author.arxiv }}" rel="me"><i class="ai ai-arxiv" aria-hidden="true"></i>arXiv</a></li>{% endif %}
+  {% if author.orcid %}<li><a href="{{ author.orcid }}" rel="me"><i class="ai ai-orcid" aria-hidden="true"></i>ORCID</a></li>{% endif %}
+  {% if author.semantic %}<li><a href="{{ author.semantic }}" rel="me"><i class="ai ai-semantic-scholar" aria-hidden="true"></i>Semantic Scholar</a></li>{% endif %}
+  {% if author.researchgate %}<li><a href="{{ author.researchgate }}" rel="me"><i class="fab fa-researchgate" aria-hidden="true"></i>ResearchGate</a></li>{% endif %}
+  {% if author.github %}<li><a href="https://github.com/{{ author.github }}" rel="me"><i class="fab fa-github" aria-hidden="true"></i>GitHub</a></li>{% endif %}
+  {% if author.linkedin %}<li><a href="https://www.linkedin.com/in/{{ author.linkedin }}" rel="me"><i class="fab fa-linkedin" aria-hidden="true"></i>LinkedIn</a></li>{% endif %}
+  {% if author.bluesky %}<li><a href="https://bsky.app/profile/{{ author.bluesky }}" rel="me"><i class="fab fa-bluesky" aria-hidden="true"></i>Bluesky</a></li>{% endif %}
+  {% if author.mastodon %}<li><a href="{{ author.mastodon }}" rel="me"><i class="fab fa-mastodon" aria-hidden="true"></i>Mastodon</a></li>{% endif %}
+  {% if author.twitter %}<li><a href="https://x.com/{{ author.twitter }}" rel="me"><i class="fab fa-x-twitter" aria-hidden="true"></i>X</a></li>{% endif %}
+  {% if author.youtube %}<li><a href="https://youtube.com/{{ author.youtube }}" rel="me"><i class="fab fa-youtube" aria-hidden="true"></i>YouTube</a></li>{% endif %}
+</ul>

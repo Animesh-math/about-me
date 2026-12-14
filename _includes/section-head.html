@@ -1,0 +1,13 @@
+{% comment %}
+  Section heading.
+  include.title   heading text (required)
+  include.index   optional small index, e.g. "01"
+  include.id      id for the heading (anchor target)
+  include.link / include.link_text   optional trailing link
+{% endcomment %}
+<div class="section-head reveal">
+  {% if include.index %}<span class="section-head__index" aria-hidden="true">{{ include.index }}</span>{% endif %}
+  <h2 class="section-head__title"{% if include.id %} id="{{ include.id }}"{% endif %}>{{ include.title }}</h2>
+  <span class="section-head__rule" aria-hidden="true"></span>
+  {% if include.link %}<a class="section-head__link" href="{{ include.link }}">{{ include.link_text | default: "View all" }} <span aria-hidden="true">→</span></a>{% endif %}
+</div>

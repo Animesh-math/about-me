@@ -1,0 +1,120 @@
+/* ==========================================================================
+   BASE — reset, page canvas, global elements
+   ========================================================================== */
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-padding-top: calc(var(--nav-height) + var(--space-5));
+  background: var(--bg);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  font-feature-settings: "cv05", "calt";   /* Inter: tailed l, so l ≠ I ≠ 1 */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+/* Ambient light: two soft radial glows fixed to the viewport. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(60rem 40rem at 85% -10%, var(--glow-a), transparent 65%),
+    radial-gradient(45rem 35rem at -10% 35%, var(--glow-b), transparent 70%);
+}
+
+.site-main { flex: 1 0 auto; }
+
+::selection { background: var(--selection); color: inherit; }
+
+img, svg, video, canvas, iframe { max-width: 100%; }
+img { height: auto; display: block; }
+svg { display: block; }
+
+a {
+  color: var(--link);
+  text-decoration: none;
+  transition: color var(--dur) var(--ease);
+}
+a:hover { color: var(--link-hover); }
+
+:focus { outline: none; }
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+hr {
+  border: 0;
+  height: 1px;
+  background: var(--line);
+  margin: var(--space-7) 0;
+}
+
+button { font: inherit; color: inherit; }
+
+/* Accessibility helpers */
+.sr-only,
+.screen-reader-text {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  left: var(--space-4);
+  top: -100px;
+  z-index: 1000;
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-sm);
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 600;
+  &:focus { top: var(--space-3); color: var(--accent-ink); }
+}
+
+/* Smooth colour cross-fade, applied only while the theme is switching. */
+html.theme-switching,
+html.theme-switching *,
+html.theme-switching *::before,
+html.theme-switching *::after {
+  transition:
+    background-color 400ms var(--ease),
+    border-color 400ms var(--ease),
+    color 400ms var(--ease),
+    fill 400ms var(--ease),
+    stroke 400ms var(--ease),
+    box-shadow 400ms var(--ease) !important;
+}
+
+/* Legacy: hidden elements from older includes */
+.hidden { display: none !important; }

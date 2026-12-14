@@ -1,16 +1,21 @@
 ---
 layout: default
-author_profile: false
 ---
 
-<div id="main" role="main">
-  {% include sidebar.html %}
+{% include base_path %}
 
-  <div class="archive">
-    <h1 class="page__title">{{ page.title }}</h1>
-    {% include base_path %}
-    {% for post in page.posts %}
-      {% include archive-single.html %}
-    {% endfor %}
+<header class="page-head">
+  <div class="container container--narrow">
+    <h1 class="page-head__title">{{ page.title }}</h1>
+  </div>
+</header>
+
+<div class="page-body">
+  <div class="container container--narrow">
+    <div class="prose archive">
+      {% for post in page.posts %}
+        {% include archive-single.html %}
+      {% endfor %}
+    </div>
   </div>
 </div>

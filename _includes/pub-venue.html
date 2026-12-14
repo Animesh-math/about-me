@@ -1,0 +1,6 @@
+{% comment %}
+  Venue line for a publication, worded by its category:
+  published entries show "Venue, Year"; ongoing / under-review entries show
+  their venue text as written (e.g. "In preparation", "Submitted (2026)").
+  include.pub: the publication document
+{% endcomment %}{% assign p = include.pub %}{% if p.venue %}{% if p.category == 'ongoing' or p.category == 'under_review' %}<i>{{ p.venue }}</i>{% else %}<i>{{ p.venue }}</i>, {{ p.date | date: "%Y" }}{% endif %}{% endif %}

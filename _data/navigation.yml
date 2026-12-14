@@ -1,8 +1,15 @@
-# The following is the order of the links in the header of the website.
+# Links in the site navigation, in order.
+#
+#   title:            link text
+#   url:              target (relative to the site root, or absolute http… URL)
+#   also:             extra URL prefixes for which this link is shown as current
+#   hide_when_empty:  hide the link while the named collection has no entries
+#                     ("posts" = blog posts / notes); the page itself still exists
 
 main:
   - title: "Publications"
     url: /publications/
+    also: ["/publication/"]
 
   - title: "Talks"
     url: /talks/
@@ -10,8 +17,10 @@ main:
   - title: "Teaching"
     url: /teaching/
 
-  - title: "Blog Posts"
+  - title: "Notes"
     url: /year-archive/
+    hide_when_empty: posts
 
   - title: "CV"
     url: /cv/
+    also: ["/cv-json/"]

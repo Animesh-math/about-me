@@ -1,0 +1,126 @@
+/* ==========================================================================
+   LAYOUT — containers, sections, page headers, grids
+   ========================================================================== */
+
+.container {
+  width: 100%;
+  max-width: calc(var(--container) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+.container--narrow { max-width: calc(var(--container-narrow) + 2 * var(--gutter)); }
+
+/* Wide figures / future simulations can break out of the reading column. */
+.full-bleed {
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+}
+
+.section { padding-block: var(--section-gap); position: relative; }
+.section + .section { padding-top: 0; }
+
+/* --------------------------------------------------------------------------
+   Section heading: optional small index + title + hairline rule
+   -------------------------------------------------------------------------- */
+.section-head {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-4);
+  margin-bottom: var(--space-7);
+
+  &__index {
+    font-family: var(--font-mono);
+    font-size: var(--fs-xs);
+    color: var(--accent);
+    letter-spacing: 0.04em;
+    flex: none;
+    transform: translateY(-0.2em);
+  }
+  &__title { font-size: var(--fs-h2); flex: none; }
+  &__rule {
+    flex: 1 1 auto;
+    height: 1px;
+    background: linear-gradient(90deg, var(--line-strong), transparent);
+    align-self: center;
+    min-width: 2rem;
+  }
+  &__link {
+    flex: none;
+    font-size: var(--fs-small);
+    color: var(--text-2);
+    @include link-sweep;
+    &:hover { color: var(--accent); }
+  }
+
+  @include down($bp-sm) {
+    flex-wrap: wrap;
+    &__rule { display: none; }
+    &__link { width: 100%; }
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Page header used by inner pages
+   -------------------------------------------------------------------------- */
+.page-head {
+  position: relative;
+  padding-top: var(--page-head-pt);
+  padding-bottom: var(--page-head-pb);
+  isolation: isolate;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 -2rem 0;
+    z-index: -1;
+    @include coordinate-grid(40px, linear-gradient(180deg, #000 0%, transparent 100%));
+  }
+
+  &__eyebrow { margin-bottom: var(--space-4); display: block; }
+  &__title { max-width: 22ch; }
+  &__meta {
+    margin-top: var(--space-5);
+    color: var(--text-2);
+    font-size: var(--fs-small);
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-5);
+  }
+}
+
+.page-body { padding-bottom: var(--section-gap); }
+
+/* Two-column layout: content + aside */
+.split {
+  display: grid;
+  gap: var(--space-7);
+  @include up($bp-md) {
+    grid-template-columns: minmax(0, 18rem) minmax(0, 1fr);
+    gap: var(--split-gap);
+  }
+}
+
+.stack > * + * { margin-top: var(--space-5); }
+
+.grid {
+  display: grid;
+  gap: var(--space-5);
+  &--2 { @include up($bp-md) { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  &--3 {
+    @include up($bp-sm) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    @include up($bp-lg) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+}
+
+/* Entry (single publication / talk / teaching page) */
+.entry__extras {
+  margin-top: var(--space-7);
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--line);
+  .muted { margin-bottom: var(--space-4); font-size: var(--fs-small); }
+  .muted a { @include link-underline; }
+}
+.page__related {
+  padding-bottom: var(--section-gap);
+  &-title { font-size: var(--fs-h3); margin-bottom: var(--space-4); }
+}

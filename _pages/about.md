@@ -1,7 +1,10 @@
 ---
 permalink: /
 title: "About Me"
+layout: home
 author_profile: true
+hero_lede: "Working in PDE-constrained optimization, inverse problems, and scientific computing, at the interaction between analysis, optimization, probability, and computation."
+hero_caption: "Steady advection–diffusion from three point sources: streamlines of \\(\\mathbf{u}\\) and level sets of the concentration \\(c\\), solving \\(-\\kappa\\Delta c + \\mathbf{u}\\cdot\\nabla c = f\\)."
 redirect_from: 
   - /about/
   - /about.html

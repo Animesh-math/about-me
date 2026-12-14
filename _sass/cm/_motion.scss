@@ -1,0 +1,43 @@
+/* ==========================================================================
+   MOTION — entrance, scroll reveals, reduced-motion safety
+   ========================================================================== */
+
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Hero: a short staggered entrance (CSS only, no JS dependency) */
+  .hero [data-enter] {
+    animation: rise-in 800ms var(--ease-out) both;
+    animation-delay: calc(var(--enter, 0) * 90ms + 60ms);
+  }
+  .hero__figure[data-enter] { animation-name: fade-in; animation-duration: 1400ms; }
+
+  /* Scroll reveals: only hidden when JS is present to reveal them */
+  html.js .reveal {
+    opacity: 0;
+    transform: translateY(18px);
+    transition:
+      opacity var(--dur-slow) var(--ease-out),
+      transform var(--dur-slow) var(--ease-out);
+    transition-delay: calc(var(--reveal-i, 0) * 70ms);
+  }
+  html.js .reveal.is-visible { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
