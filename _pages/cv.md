@@ -9,25 +9,11 @@ redirect_from:
 
 {% include base_path %}
 
-[Download CV (PDF)]({{ base_path }}/files/Academic_CV.pdf)
+[Download CV (PDF)]({{ base_path }}/files/Academic_CV.pdf){: .btn .btn--primary}
 
 Research Interests
 ======
 Numerical analysis and scientific computing for deterministic and stochastic partial differential equations, including finite element methods, PDE-constrained optimization, and operator-theoretic foundations, with applications to mathematical physics and related applied problems.
-
-Education
-======
-* **Ph.D. in Mathematics**, George Mason University, Fairfax, Virginia, USA  
-  * *Jan 2025 – Present*  
-  * Advisor: [Dr. Harbir Antil](https://math.gmu.edu/~hantil/)  
-
-* **M.Sc. in Mathematics**, Indian Institute of Technology Roorkee, India  
-  * *July 2022 – May 2024*  
-  * Supervisor: [Prof. Ankik Kumar Giri](https://scholar.google.com/citations?user=ZJ881u8AAAAJ&hl=en)  
-  * Thesis: *Deterministic and Stochastic Conservation Laws*
-
-* **B.Sc. (Honours) in Physics**, Ramjas College, University of Delhi, India  
-  * *July 2019 – May 2022*
 
 Research Experience
 ======

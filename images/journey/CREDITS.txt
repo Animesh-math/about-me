@@ -1,0 +1,22 @@
+Academic Journey photographs (homepage). All from Wikimedia Commons,
+cropped to 3:2 and resized; credited on the page next to each photo.
+
+gmu-johnson-center-*
+  "An aerial view of the Johnson Center at dawn"
+  Photo by Nicolas Tan / Creative Services / George Mason University
+  https://commons.wikimedia.org/wiki/File:An_aerial_view_of_the_Johnson_Center_at_dawn..jpg
+  CC BY-SA 4.0  https://creativecommons.org/licenses/by-sa/4.0/
+  (These adapted versions are likewise available under CC BY-SA 4.0.)
+
+iit-roorkee-main-building-*
+  "Main (Administrative) Building, IIT Roorkee"
+  Photo by Sidbij
+  https://commons.wikimedia.org/wiki/File:Main(Administrative)Building_IIT-Roorkee.JPG
+  CC BY-SA 4.0  https://creativecommons.org/licenses/by-sa/4.0/
+  (These adapted versions are likewise available under CC BY-SA 4.0.)
+
+ramjas-college-*
+  "RAMJAS COLLEGE, UOD 06"
+  Photo by Priyanshu.Saxena.4
+  https://commons.wikimedia.org/wiki/File:RAMJAS_COLLEGE,_UOD_06.jpg
+  CC BY 4.0  https://creativecommons.org/licenses/by/4.0/

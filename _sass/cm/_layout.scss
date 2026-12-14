@@ -73,6 +73,7 @@
     position: absolute;
     inset: 0 0 -2rem 0;
     z-index: -1;
+    pointer-events: none;   /* decorative; it overlaps the top of .page-body */
     @include coordinate-grid(40px, linear-gradient(180deg, #000 0%, transparent 100%));
   }
 

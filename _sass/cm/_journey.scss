@@ -1,0 +1,271 @@
+/* ==========================================================================
+   ACADEMIC JOURNEY — homepage timeline (_includes/academic-journey.html)
+
+   Desktop: photo and details alternate either side of a central axis.
+   Mobile:  one column, axis on the left.
+   The axis "draws" as you scroll: site.js sets --journey-p (0..1) and
+   --journey-y (px) on .journey__timeline and adds .is-armed. Without JS,
+   or with reduced motion, the line is simply drawn in full.
+   ========================================================================== */
+
+.journey__timeline {
+  --journey-col: 1.5rem;           /* mobile axis column */
+  --journey-axis-x: 0.75rem;       /* mobile axis position (centre of column) */
+  --journey-node: 13px;
+  --journey-p: 1;
+  --journey-y: 0px;
+
+  position: relative;
+  max-width: 68rem;
+  margin-inline: auto;
+
+  @include up($bp-md) {
+    --journey-col: 6rem;
+    --journey-axis-x: 50%;
+  }
+}
+
+/* ------------------------------------------------------------- the axis */
+.journey__track {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--journey-axis-x);
+  width: 1px;
+  transform: translateX(-50%);
+  background: var(--line-strong);
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 3rem, #000 calc(100% - 3rem), transparent 100%);
+  mask-image: linear-gradient(180deg, transparent 0, #000 3rem, #000 calc(100% - 3rem), transparent 100%);
+}
+
+.journey__progress {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, var(--amber) 0%, var(--accent) 22%, var(--accent) 100%);
+  transform-origin: 50% 0;
+  transform: scaleY(var(--journey-p));
+  will-change: transform;
+}
+
+/* glowing tip that rides the end of the line (only while scroll-linked) */
+.journey__timeline::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: var(--journey-axis-x);
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 4px var(--accent-soft), 0 0 14px 2px var(--accent-line);
+  transform: translate(-50%, var(--journey-y));
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--dur) var(--ease);
+}
+.journey__timeline.is-armed::after { opacity: 1; }
+.journey__timeline.is-complete::after { opacity: 0; }
+
+/* -------------------------------------------------------------- entries */
+.journey__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-8);
+
+  @include up($bp-md) { gap: var(--space-9); }
+}
+
+.journey__item {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--journey-col) minmax(0, 1fr);
+  column-gap: var(--space-4);
+  row-gap: var(--space-5);
+  margin: 0;
+
+  @include up($bp-md) {
+    grid-template-columns: minmax(0, 1fr) var(--journey-col) minmax(0, 1fr);
+    column-gap: 0;
+    align-items: center;
+  }
+}
+
+.journey__node {
+  position: relative;
+  z-index: 1;
+  grid-column: 1;
+  grid-row: 1;
+  justify-self: center;
+  align-self: start;
+  margin-top: var(--space-1);
+  width: var(--journey-node);
+  height: var(--journey-node);
+  border-radius: 50%;
+  background: var(--bg);
+  border: 1.5px solid var(--line-strong);
+  box-shadow: 0 0 0 5px var(--bg);
+  transition:
+    background-color var(--dur-slow) var(--ease-out),
+    border-color var(--dur-slow) var(--ease-out),
+    box-shadow var(--dur-slow) var(--ease-out);
+
+  @include up($bp-md) {
+    grid-column: 2;
+    align-self: center;
+    margin-top: 0;
+  }
+}
+
+/* lit when the line has reached it (or always, when not scroll-linked) */
+.journey__timeline:not(.is-armed) .journey__node,
+.journey__item.is-reached .journey__node {
+  background: var(--accent);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 5px var(--bg), 0 0 0 9px var(--accent-soft);
+}
+.journey__timeline:not(.is-armed) .is-current .journey__node,
+.journey__item.is-current.is-reached .journey__node {
+  background: var(--amber);
+  border-color: var(--amber);
+  box-shadow: 0 0 0 5px var(--bg), 0 0 0 9px var(--amber-soft);
+}
+
+/* mobile: photo and details stacked in the content column */
+.journey__photo,
+.journey__body { grid-column: 2; }
+.journey__photo { grid-row: 1; }
+.journey__body { grid-row: 2; }
+
+@include up($bp-md) {
+  .journey__photo,
+  .journey__body { grid-row: 1; }
+
+  /* odd: photo left, details right */
+  .journey__item:nth-child(odd) {
+    .journey__photo { grid-column: 1; }
+    .journey__body { grid-column: 3; }
+  }
+  /* even: details left, photo right */
+  .journey__item:nth-child(even) {
+    .journey__photo { grid-column: 3; }
+    .journey__body { grid-column: 1; text-align: right; }
+  }
+}
+
+/* --------------------------------------------------------------- photo */
+.journey__photo {
+  margin: 0;
+  min-width: 0;
+}
+
+.journey__plate {
+  aspect-ratio: 3 / 2;
+  box-shadow: var(--shadow-card);
+  transition:
+    border-color var(--dur) var(--ease),
+    box-shadow var(--dur-slow) var(--ease-out);
+
+  picture,
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  img {
+    object-fit: cover;
+    filter: saturate(0.9) brightness(0.9);
+    transform: scale(1.001);
+    transition:
+      transform 1.4s var(--ease-out),
+      filter var(--dur-slow) var(--ease-out);
+  }
+}
+html[data-theme="light"] .journey__plate img { filter: saturate(0.95); }
+
+@media (hover: hover) {
+  .journey__photo:hover .journey__plate {
+    border-color: var(--accent-line);
+    box-shadow: var(--shadow-lift);
+
+    img {
+      transform: scale(1.04);
+      filter: none;
+    }
+  }
+}
+
+.journey__credit {
+  margin-top: var(--space-2);
+  font-size: 0.6875rem;
+  line-height: 1.5;
+  color: var(--text-3);
+
+  a {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-color: var(--line-strong);
+    text-underline-offset: 2px;
+    &:hover { color: var(--text-2); text-decoration-color: currentColor; }
+  }
+}
+
+/* ------------------------------------------------------------- details */
+.journey__body {
+  min-width: 0;
+
+  @include up($bp-md) { padding-inline: var(--space-2); }
+}
+
+.journey__period {
+  margin: 0 0 var(--space-3);
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  font-weight: 500;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.is-current .journey__period { color: var(--amber); }
+
+.journey__degree {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--fs-h2);
+  font-weight: 600;
+  letter-spacing: var(--tracking-display);
+  line-height: 1.15;
+  color: var(--text);
+}
+
+.journey__inst {
+  margin: var(--space-2) 0 0;
+  font-size: var(--fs-lede);
+  line-height: 1.4;
+  color: var(--text-2);
+}
+
+.journey__advisor {
+  margin: var(--space-4) 0 0;
+  font-size: var(--fs-small);
+  color: var(--text-2);
+
+  .label { margin-right: var(--space-2); }
+}
+
+/* -------------------------------------------------------------- motion */
+@media (prefers-reduced-motion: no-preference) {
+  html.js .journey__item .journey__photo.reveal { transform: translateY(24px) scale(0.985); }
+  html.js .journey__item .journey__body.reveal { transition-delay: 120ms; }
+
+  @include up($bp-md) {
+    html.js .journey__item:nth-child(odd) .journey__photo.reveal { transform: translateX(-32px) scale(0.985); }
+    html.js .journey__item:nth-child(odd) .journey__body.reveal { transform: translateX(24px); }
+    html.js .journey__item:nth-child(even) .journey__photo.reveal { transform: translateX(32px) scale(0.985); }
+    html.js .journey__item:nth-child(even) .journey__body.reveal { transform: translateX(-24px); }
+  }
+
+  html.js .journey__item:nth-child(n) .reveal.is-visible { transform: none; }
+}

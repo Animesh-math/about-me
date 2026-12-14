@@ -1,0 +1,42 @@
+{% comment %}
+  Academic Journey timeline. Content: _data/journey.yml. Styles: _sass/cm/_journey.scss.
+  Scroll-linked line: assets/js/site.js ("journey").
+  include.index   section number shown before the heading
+{% endcomment %}
+{% assign journey = site.data.journey %}
+{% if journey.size > 0 %}
+<section class="section journey" aria-labelledby="journey">
+  <div class="container">
+    {% include section-head.html index=include.index title="Academic Journey" id="journey" %}
+    <div class="journey__timeline" data-journey>
+      <div class="journey__track" aria-hidden="true"><span class="journey__progress"></span></div>
+      <ol class="journey__list">
+        {% for step in journey %}
+        {% assign img = base_path | append: "/images/journey/" | append: step.photo %}
+        <li class="journey__item{% if forloop.first %} is-current{% endif %}">
+          <span class="journey__node" aria-hidden="true"></span>
+          <figure class="journey__photo reveal">
+            <div class="journey__plate figure-frame__plate">
+              <picture>
+                <source type="image/webp" srcset="{{ img }}-720.webp 720w, {{ img }}-1200.webp 1200w" sizes="(min-width: 900px) 34rem, 92vw">
+                <img src="{{ img }}-1200.jpg" alt="{{ step.alt }}" width="1200" height="800" loading="lazy" decoding="async">
+              </picture>
+            </div>
+            <figcaption class="journey__credit">
+              Photo: <a href="{{ step.credit.source }}" rel="noopener">{{ step.credit.author }}</a>,
+              <a href="{{ step.credit.license_url }}" rel="license noopener">{{ step.credit.license }}</a>, cropped
+            </figcaption>
+          </figure>
+          <div class="journey__body reveal">
+            <p class="journey__period"><time datetime="{{ step.start }}">{{ step.period }}</time></p>
+            <h3 class="journey__degree">{{ step.degree }}</h3>
+            <p class="journey__inst">{{ step.institution }}</p>
+            {% if step.advisor %}<p class="journey__advisor"><span class="label">Advisor</span> {{ step.advisor }}</p>{% endif %}
+          </div>
+        </li>
+        {% endfor %}
+      </ol>
+    </div>
+  </div>
+</section>
+{% endif %}

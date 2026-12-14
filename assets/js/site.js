@@ -4,7 +4,7 @@
    1. Theme toggle (persisted; first paint is set by the inline script in head)
    2. Sticky-nav state + mobile menu
    3. Sliding navigation indicator
-   4. Scroll-triggered reveals
+   4. Scroll-triggered reveals (+ Academic Journey line drawn on scroll)
    5. Module loader: <div data-module="name"> loads ./modules/name.js and
       calls its default export with the element. Future visualisations,
       simulations and interactive research cards plug in here.
@@ -148,6 +148,41 @@ if ("IntersectionObserver" in window && !reduceMotion.matches) {
 } else {
   revealables.forEach((el) => el.classList.add("is-visible"));
 }
+
+/* Academic Journey: the axis draws as the section scrolls through the
+   viewport, lighting each node as the line reaches it. Reduced motion (or
+   no JS) leaves the line fully drawn. */
+document.querySelectorAll("[data-journey]").forEach((tl) => {
+  if (reduceMotion.matches || !("IntersectionObserver" in window)) return;
+  const items = Array.from(tl.querySelectorAll(".journey__item"));
+  const nodes = items.map((li) => li.querySelector(".journey__node"));
+  let ticking = false;
+  let active = false;
+
+  function update() {
+    ticking = false;
+    const rect = tl.getBoundingClientRect();
+    const h = rect.height || 1;
+    const tip = window.innerHeight * 0.6 - rect.top;      /* line tip sits 60% down the viewport */
+    const p = Math.min(1, Math.max(0, tip / h));
+    tl.style.setProperty("--journey-p", p.toFixed(4));
+    tl.style.setProperty("--journey-y", `${(p * h).toFixed(1)}px`);
+    tl.classList.toggle("is-complete", p >= 1);
+    const lineEnd = rect.top + p * h;
+    nodes.forEach((n, i) => {
+      const r = n.getBoundingClientRect();
+      items[i].classList.toggle("is-reached", r.top + r.height / 2 <= lineEnd + 1);
+    });
+  }
+  const request = () => { if (active && !ticking) { ticking = true; requestAnimationFrame(update); } };
+
+  tl.classList.add("is-armed");
+  update();
+  new IntersectionObserver(([entry]) => { active = entry.isIntersecting; if (active) request(); else update(); },
+    { rootMargin: "20% 0px" }).observe(tl);
+  window.addEventListener("scroll", request, { passive: true });
+  window.addEventListener("resize", request);
+});
 
 /* ------------------------------------------------- 5. module loader */
 const modules = document.querySelectorAll("[data-module]");

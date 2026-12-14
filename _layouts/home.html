@@ -67,13 +67,16 @@ layout: default
   </div>
 </section>
 
+<!-- ================================================= ACADEMIC JOURNEY -->
+{% include academic-journey.html index="02" %}
+
 <!-- ========================================================= RESEARCH -->
 {% assign pubs = site.publications | sort: "date" | reverse %}
 {% if pubs.size > 0 %}
 <section class="section research" aria-labelledby="research">
   <div class="container">
     <span class="glyph" aria-hidden="true">∇</span>
-    {% include section-head.html index="02" title="Research" id="research" link="/publications/" link_text="All publications" %}
+    {% include section-head.html index="03" title="Research" id="research" link="/publications/" link_text="All publications" %}
     <div class="grid grid--3" data-reveal-group>
       {% for p in pubs limit: 6 %}
         {% include pub-card.html pub=p %}
@@ -88,7 +91,7 @@ layout: default
 {% if activity.size > 0 %}
 <section class="section" aria-labelledby="recent">
   <div class="container container--narrow">
-    {% include section-head.html index="03" title="Talks &amp; teaching" id="recent" %}
+    {% include section-head.html index="04" title="Talks &amp; teaching" id="recent" %}
     <ol class="timeline" data-reveal-group>
       {% for item in activity limit: 5 %}
       <li class="timeline__item reveal">

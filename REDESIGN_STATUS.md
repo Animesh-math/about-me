@@ -4,10 +4,10 @@ _Last updated: 2026-12-14_
 
 | | |
 |---|---|
-| **Branch** | `redesign/computational-mathematician` (master and the live site are untouched) |
-| **Current stage** | Milestone 1 done (design system and homepage). Waiting for browser review. |
-| **Last commit** | `48b56f6` (local only, not pushed) |
-| **Deployment** | Nothing merged or deployed. Merging into master requires explicit approval. |
+| **Branch** | `redesign/computational-mathematician` (merged to master; see Deployment) |
+| **Current stage** | Milestone 1 and the animated hero are **live** (merged to master on 2026-12-14). Remaining pages still use interim styling. |
+| **Last commit** | `6018fd1`, pushed to `origin/master` |
+| **Deployment** | Live at https://animesh-math.github.io/about-me/ . Further work continues on the redesign branch; each merge to master needs explicit approval. |
 
 ---
 
@@ -158,6 +158,17 @@ The summary line and the figure caption are front matter in `about.md` (`hero_le
 - **Behaviour:** it spins up behind the static figure, then cross-fades in. It pauses when off-screen or when the tab is hidden, and it follows the theme colours. Reduced-motion visitors and anyone without JavaScript keep the static SVG.
 - **Wiring:** `data-module="advection-diffusion"` on `.hero__canvas` in `_layouts/home.html`; CSS in `_sass/cm/_home.scss`; caption updated in `_pages/about.md`.
 - **Checked in Node with a stubbed DOM:** stable over 900 frames with no NaNs. About 2.8 ms per frame for the simulation and contours (the canvas drawing itself isn't included in that time).
+
+### Academic Journey, CV and fixes (2026-12-14)
+
+- **Academic Journey** (homepage section 02; Research and Talks & teaching renumbered to 03 and 04).
+  - Content: `_data/journey.yml` (dates follow `files/Academic_CV.pdf`). Markup: `_includes/academic-journey.html`. Styles: `_sass/cm/_journey.scss`. Scroll-linked line: `assets/js/site.js`.
+  - Photos: `images/journey/` (Wikimedia Commons, CC BY-SA 4.0 / CC BY 4.0, cropped to 3:2; WebP 720/1200 plus a JPEG fallback). Credits under each photo and in `images/journey/CREDITS.txt`.
+  - Alternating sides on desktop, single column under 900 px. The axis draws as you scroll and lights each node; photos and details slide in; photos zoom slightly on hover. Reduced motion or no JS: line fully drawn, no movement.
+- **CV page:** Education section removed (now on the homepage); download link is a button. The PDF is unchanged.
+- **Publications page:** the Google Scholar sentence removed (Scholar stays in the profile and footer).
+- **Download CV fix:** the page header's decorative grid extended 2 rem under the header and swallowed clicks on the first line of content, which on /cv/ was the download link. It now has `pointer-events: none` (same for the hero grid).
+- **Horizontal overflow fix:** the ∇ glyph in Research widened the page by ~19 px (sideways wobble on phones); `.research` now clips it.
 
 ---
 

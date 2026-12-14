@@ -1,0 +1,42 @@
+# Academic Journey timeline on the homepage (newest first).
+# Dates follow files/Academic_CV.pdf. Photos live in images/journey/
+# as <photo>-720.webp, <photo>-1200.webp and <photo>-1200.jpg (3:2 crops).
+# Credits are required by the photos' Creative Commons licences; keep them.
+
+- period: "Jan 2025 – Present"
+  start: 2025-01
+  degree: "PhD in Mathematics"
+  institution: "George Mason University"
+  advisor: "Prof. Harbir Antil"
+  photo: gmu-johnson-center
+  alt: "Aerial view of the Johnson Center on George Mason University's Fairfax campus at dawn"
+  credit:
+    author: "Nicolas Tan / Creative Services, George Mason University"
+    source: "https://commons.wikimedia.org/wiki/File:An_aerial_view_of_the_Johnson_Center_at_dawn..jpg"
+    license: "CC BY-SA 4.0"
+    license_url: "https://creativecommons.org/licenses/by-sa/4.0/"
+
+- period: "Jul 2022 – May 2024"
+  start: 2022-07
+  degree: "MSc in Mathematics"
+  institution: "Indian Institute of Technology Roorkee"
+  advisor: "Dr. Ankik Giri"
+  photo: iit-roorkee-main-building
+  alt: "The Main Building of IIT Roorkee, framed by clipped hedges"
+  credit:
+    author: "Sidbij"
+    source: "https://commons.wikimedia.org/wiki/File:Main(Administrative)Building_IIT-Roorkee.JPG"
+    license: "CC BY-SA 4.0"
+    license_url: "https://creativecommons.org/licenses/by-sa/4.0/"
+
+- period: "Jul 2019 – May 2022"
+  start: 2019-07
+  degree: "BSc (Hons.) Physics"
+  institution: "Ramjas College, University of Delhi"
+  photo: ramjas-college
+  alt: "Red-brick buildings of Ramjas College, University of Delhi, among palm trees"
+  credit:
+    author: "Priyanshu.Saxena.4"
+    source: "https://commons.wikimedia.org/wiki/File:RAMJAS_COLLEGE,_UOD_06.jpg"
+    license: "CC BY 4.0"
+    license_url: "https://creativecommons.org/licenses/by/4.0/"

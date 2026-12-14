@@ -19,6 +19,7 @@
     position: absolute;
     inset: 0;
     z-index: -2;
+    pointer-events: none;
     @include coordinate-grid(48px, radial-gradient(ellipse 75% 70% at 70% 45%, #000 25%, transparent 78%));
   }
 
@@ -201,6 +202,7 @@
    -------------------------------------------------------------------------- */
 .research {
   isolation: isolate;
+  overflow-x: clip;   /* the oversized glyph must not widen the page */
   .glyph {
     top: calc(var(--section-gap) * -0.35);
     right: -0.05em;
