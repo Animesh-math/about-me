@@ -197,6 +197,7 @@ exclude:
   - assets/js/modules/README.md
   - .claude
   - _config.dev.yml
+  - REDESIGN_STATUS.md
 keep_files:
   - .git
   - .svn

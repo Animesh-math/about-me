@@ -3,21 +3,20 @@ permalink: /
 title: "About Me"
 layout: home
 author_profile: true
-hero_lede: "Working in PDE-constrained optimization, inverse problems, and scientific computing, at the interaction between analysis, optimization, probability, and computation."
+hero_lede: "I work on PDE-constrained optimization, inverse problems, and scientific computing, with a particular interest in numerical methods and uncertainty in mathematical models."
 hero_caption: "Steady advection–diffusion from three point sources: streamlines of \\(\\mathbf{u}\\) and level sets of the concentration \\(c\\), solving \\(-\\kappa\\Delta c + \\mathbf{u}\\cdot\\nabla c = f\\)."
 redirect_from: 
   - /about/
   - /about.html
 ---
+I'm a PhD student in Mathematics at George Mason University, working with Professor Harbir Antil. Before coming to Mason, I studied mathematics at IIT Roorkee and physics at the University of Delhi.
 
-I am a PhD student in Mathematics at George Mason University, working in PDE-constrained optimization, inverse problems, and scientific computing. My current research focuses on risk-averse optimization and numerical methods for optimization problems governed by partial differential equations, including augmented Lagrangian methods for nonsmooth risk-averse optimization, adjoint-based identification of multiple sources in advection–diffusion systems, and sensor placement for structural digital twins based on Fisher information.
+My research is primarily in PDE-constrained optimization. Some of the problems I'm currently working on involve identifying unknown sources from sensor measurements, developing numerical methods for risk-averse optimization, and figuring out where sensors should be placed to obtain the most useful information about a physical system.
 
-More broadly, I am interested in the interaction between analysis, optimization, probability, and computation. I am particularly fascinated by stochastic models and uncertainty in optimization, since randomness is an unavoidable part of most real-world systems. To me, incorporating stochasticity into mathematical models feels like one step closer to describing reality more faithfully.
+I'm also interested in stochastic analysis and functional analysis. I particularly enjoy understanding the mathematical theory behind numerical methods, rather than treating them purely as computational tools. Having started out in physics, I tend to appreciate mathematics even more when I can see what it tells us about a physical problem.
 
-I also have a deep appreciation for functional analysis and the geometric and infinite-dimensional viewpoint it brings to mathematics. Much of what draws me to mathematics is the balance between rigor, structure, intuition, and creativity.
+I'm a big fan of 3Blue1Brown and the way Grant Sanderson teaches mathematics. I often find that a good visualization can make an idea click in a way that several pages of equations cannot. I'd like to experiment with creating some mathematical visualizations of my own on this website.
 
-Outside research, I am strongly inspired by visual approaches to learning mathematics, especially the style of 3Blue1Brown and Grant Sanderson's philosophy of building deep intuition through visualization and exploration. I am increasingly interested in communicating mathematical ideas visually and computationally, particularly for PDEs, stochastic processes, and optimization.
-
-Beyond mathematics, I enjoy playing guitar and studying music theory, especially blues improvisation and harmonic ideas involving nondiatonic movement and extended harmony. I also enjoy reading, films, hiking, long walks in nature, and exploring new technology.
+Outside mathematics, I spend a fair amount of time playing guitar. I enjoy blues improvisation, learning music theory, and trying to figure out what makes my favorite guitarists sound the way they do. I also enjoy reading, watching films, hiking, and keeping up with new technology.
 
 And yes, I still prefer chalkboards over whiteboards.
