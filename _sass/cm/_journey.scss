@@ -263,6 +263,16 @@ html[data-theme="light"] .journey__plate img { filter: saturate(0.95); }
   color: var(--text-2);
 
   .label { margin-right: var(--space-2); font-size: var(--fs-xs); }
+
+  a {
+    color: var(--text);
+    text-decoration: underline;
+    text-decoration-color: var(--accent-line);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+    transition: color var(--dur-fast) var(--ease), text-decoration-color var(--dur-fast) var(--ease);
+    &:hover, &:focus-visible { color: var(--accent); text-decoration-color: currentColor; }
+  }
 }
 
 /* -------------------------------------------------------------- motion */

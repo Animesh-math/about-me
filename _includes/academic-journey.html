@@ -31,7 +31,7 @@
             <p class="journey__period"><time datetime="{{ step.start }}">{{ step.period }}</time></p>
             <h3 class="journey__degree">{{ step.degree }}</h3>
             <p class="journey__inst">{{ step.institution }}</p>
-            {% if step.advisor %}<p class="journey__advisor"><span class="label">Advisor</span> {{ step.advisor }}</p>{% endif %}
+            {% if step.advisor %}<p class="journey__advisor"><span class="label">Advisor</span> {% if step.advisor_url %}<a href="{{ step.advisor_url }}" rel="noopener">{{ step.advisor }}</a>{% else %}{{ step.advisor }}{% endif %}</p>{% endif %}
           </div>
         </li>
         {% endfor %}

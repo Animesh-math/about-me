@@ -8,6 +8,7 @@
   degree: "PhD in Mathematics"
   institution: "George Mason University"
   advisor: "Prof. Harbir Antil"
+  advisor_url: "https://math.gmu.edu/~hantil/"
   photo: gmu-johnson-center
   alt: "Aerial view of the Johnson Center on George Mason University's Fairfax campus at dawn"
   credit:
@@ -21,6 +22,7 @@
   degree: "MSc in Mathematics"
   institution: "Indian Institute of Technology Roorkee"
   advisor: "Dr. Ankik Giri"
+  advisor_url: "https://scholar.google.com/citations?user=ZJ881u8AAAAJ&hl=en"
   photo: iit-roorkee-main-building
   alt: "The Main Building of IIT Roorkee, framed by clipped hedges"
   credit:
