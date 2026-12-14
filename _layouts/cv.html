@@ -1,0 +1,121 @@
+---
+layout: default
+---
+{% comment %}
+  CV page. Content: front matter of _pages/cv.md. Styles: _sass/cm/_cv.scss.
+  Figures: assets/js/modules/cv-figures.js, count-up.js.
+{% endcomment %}
+{% include base_path %}
+{% assign cv = page.cv %}
+{% assign author = site.author %}
+{% assign pdf = base_path | append: cv.pdf %}
+
+<!-- ============================================================ HEADER -->
+<header class="cv-head">
+  <div class="container cv-head__grid">
+    <div class="cv-head__text">
+      <p class="label cv-head__eyebrow" data-enter style="--enter:0">Curriculum vitae</p>
+      <h1 class="cv-head__name" data-enter style="--enter:1">{{ author.name }}</h1>
+      <p class="cv-head__role" data-enter style="--enter:2">{{ cv.position }} <span aria-hidden="true">·</span> {{ cv.institution }}</p>
+      <p class="lede cv-head__summary" data-enter style="--enter:3">{{ cv.summary }}</p>
+      <div class="btn-row" data-enter style="--enter:4">
+        <a class="btn btn--primary" href="{{ pdf }}" download="{{ cv.pdf_download_name }}">
+          <svg class="btn__icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.5 10 13l4.5-4.5M4 16.5h12"/></svg>
+          Download CV
+        </a>
+        <a class="btn" href="{{ pdf }}" target="_blank" rel="noopener">View PDF <span class="arrow" aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+
+    <a class="cv-thumb" href="{{ pdf }}" target="_blank" rel="noopener" aria-label="Open the full CV (PDF)" data-enter style="--enter:2">
+      <span class="cv-thumb__sheet">
+        <picture>
+          <source type="image/webp" srcset="{{ base_path }}/images/cv/cv-page1-420.webp 420w, {{ base_path }}/images/cv/cv-page1-840.webp 840w" sizes="(min-width: 900px) 21rem, 70vw">
+          <img src="{{ base_path }}/images/cv/cv-page1-840.jpg" alt="First page of the CV" width="840" height="1189" decoding="async">
+        </picture>
+      </span>
+      <span class="cv-thumb__tag label">PDF · first page</span>
+    </a>
+  </div>
+</header>
+
+<!-- ========================================================= EXPERTISE -->
+<section class="section cv-section" aria-labelledby="expertise">
+  <div class="container">
+    {% include section-head.html index="01" title="Mathematics and Computational Expertise" id="expertise" %}
+    <div class="cv-skills" data-reveal-group>
+      {% for s in cv.expertise %}
+      <article class="cv-skill card reveal">
+        <figure class="cv-fig cv-fig--{{ s.figure }}{% unless s.figure == "code" %} cv-fig--canvas{% endunless %}">
+          {% if s.figure == "code" %}
+            <div class="cv-fig__plate cv-code" data-module="cv-figures" data-figure="code">
+              {% include cv-code-snippet.html %}
+            </div>
+          {% else %}
+            <div class="cv-fig__plate" data-module="cv-figures" data-figure="{{ s.figure }}"></div>
+          {% endif %}
+          <figcaption class="cv-fig__caption">{{ s.caption }}</figcaption>
+        </figure>
+        <h3 class="cv-skill__title">{{ s.title }}</h3>
+        <ul class="cv-skill__topics">
+          {% for t in s.topics %}<li>{{ t }}</li>{% endfor %}
+        </ul>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================== EXPERIENCE -->
+<section class="section cv-section" aria-labelledby="experience">
+  <div class="container">
+    {% include section-head.html index="02" title="Research Experience" id="experience" %}
+    <div class="cv-research">
+      {% for e in cv.experience %}
+      <article class="cv-exp reveal{% if forloop.first %} is-current{% endif %}">
+        <div class="cv-exp__text">
+          <p class="cv-exp__period">{{ e.period }}</p>
+          <h3 class="cv-exp__role">{{ e.role }}</h3>
+          <p class="cv-exp__org">{{ e.org }}</p>
+          {% if e.advisor %}<p class="cv-exp__advisor"><span class="label">Advisor</span> {% if e.advisor_url %}<a href="{{ e.advisor_url }}" rel="noopener">{{ e.advisor }}</a>{% else %}{{ e.advisor }}{% endif %}</p>{% endif %}
+          <p class="cv-exp__desc">{{ e.text }}</p>
+        </div>
+        <figure class="cv-fig cv-fig--canvas cv-exp__fig">
+          <div class="cv-fig__plate cv-fig__plate--wide" data-module="cv-figures" data-figure="{{ e.figure }}"></div>
+          <figcaption class="cv-fig__caption">{{ e.caption }}</figcaption>
+        </figure>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ AWARDS -->
+<section class="section cv-section" aria-labelledby="awards">
+  <div class="container">
+    {% include section-head.html index="03" title="Awards and Honors" id="awards" %}
+    <div class="cv-awards" data-module="count-up" data-reveal-group>
+      {% for a in cv.awards %}
+      <article class="cv-award reveal">
+        <div class="cv-award__stats">
+          {% for st in a.stats %}
+          <div class="cv-stat">
+            <p class="cv-stat__figure">{% if st.prefix %}<span class="cv-stat__prefix">{{ st.prefix }}</span>{% endif %}{% assign digits = st.number | append: "" | size %}<span class="cv-stat__num" data-count style="min-width: {{ digits }}ch">{{ st.number }}</span>{% if st.suffix %}<span class="cv-stat__suffix">{{ st.suffix }}</span>{% endif %}</p>
+            <p class="cv-stat__label">{{ st.label }}</p>
+          </div>
+          {% endfor %}
+        </div>
+        <div class="cv-award__text">
+          <h3 class="cv-award__title">{{ a.title }}</h3>
+          <p class="cv-award__meta">{% if a.org %}{{ a.org }} <span aria-hidden="true">·</span> {% endif %}{{ a.date }}</p>
+          {% if a.note %}<p class="cv-award__note">{{ a.note }}</p>{% endif %}
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+
+    <p class="cv-more">
+      The <a href="{{ pdf }}" target="_blank" rel="noopener">full CV</a> has the complete details.
+    </p>
+  </div>
+</section>

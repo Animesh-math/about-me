@@ -1,0 +1,8 @@
+<pre class="cv-code__pre" aria-label="MATLAB: solve -u'' = pi^2 sin(pi x) with second-order finite differences"><code><span class="ln"><span class="tk-c">% -u'' = pi^2 sin(pi x),  u(0) = u(1) = 0</span></span>
+<span class="ln">n = <span class="tk-n">99</span>;  h = <span class="tk-n">1</span>/(n+<span class="tk-n">1</span>);</span>
+<span class="ln">e = <span class="tk-f">ones</span>(n,<span class="tk-n">1</span>);</span>
+<span class="ln">A = <span class="tk-f">spdiags</span>([-e <span class="tk-n">2</span>*e -e], -<span class="tk-n">1</span>:<span class="tk-n">1</span>, n, n) / h^<span class="tk-n">2</span>;</span>
+<span class="ln">x = (<span class="tk-n">1</span>:n)' * h;</span>
+<span class="ln">u = A \ (<span class="tk-f">pi</span>^<span class="tk-n">2</span> * <span class="tk-f">sin</span>(<span class="tk-f">pi</span>*x));</span>
+<span class="ln">err = <span class="tk-f">max</span>(<span class="tk-f">abs</span>(u - <span class="tk-f">sin</span>(<span class="tk-f">pi</span>*x)))</span>
+<span class="ln tk-out">err = 8.2251e-05   <span class="tk-c">% O(h^2)</span></span></code></pre>
