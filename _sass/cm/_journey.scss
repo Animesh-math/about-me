@@ -14,6 +14,10 @@
   --journey-node: 13px;
   --journey-p: 1;
   --journey-y: 0px;
+  --journey-photo-w: 100%;
+  --journey-photo-ratio: 16 / 10;
+  --journey-degree-fs: clamp(1.6rem, 1.2rem + 1.8vw, 2.1rem);
+  --journey-inst-fs: clamp(1.1rem, 1rem + 0.5vw, 1.3rem);
 
   position: relative;
   max-width: 68rem;
@@ -22,6 +26,10 @@
   @include up($bp-md) {
     --journey-col: 6rem;
     --journey-axis-x: 50%;
+    --journey-photo-w: 25rem;
+    --journey-photo-ratio: 3 / 2;
+    --journey-degree-fs: clamp(2.1rem, 1.2rem + 1.6vw, 2.75rem);
+    --journey-inst-fs: clamp(1.25rem, 1rem + 0.5vw, 1.5rem);
   }
 }
 
@@ -75,7 +83,7 @@
   display: grid;
   gap: var(--space-8);
 
-  @include up($bp-md) { gap: var(--space-9); }
+  @include up($bp-md) { gap: var(--space-8); }
 }
 
 .journey__item {
@@ -145,12 +153,12 @@
 
   /* odd: photo left, details right */
   .journey__item:nth-child(odd) {
-    .journey__photo { grid-column: 1; }
+    .journey__photo { grid-column: 1; justify-self: end; }
     .journey__body { grid-column: 3; }
   }
   /* even: details left, photo right */
   .journey__item:nth-child(even) {
-    .journey__photo { grid-column: 3; }
+    .journey__photo { grid-column: 3; justify-self: start; }
     .journey__body { grid-column: 1; text-align: right; }
   }
 }
@@ -159,10 +167,12 @@
 .journey__photo {
   margin: 0;
   min-width: 0;
+  width: 100%;
+  max-width: var(--journey-photo-w);
 }
 
 .journey__plate {
-  aspect-ratio: 3 / 2;
+  aspect-ratio: var(--journey-photo-ratio);
   box-shadow: var(--shadow-card);
   transition:
     border-color var(--dur) var(--ease),
@@ -216,13 +226,13 @@ html[data-theme="light"] .journey__plate img { filter: saturate(0.95); }
 .journey__body {
   min-width: 0;
 
-  @include up($bp-md) { padding-inline: var(--space-2); }
+  @include up($bp-md) { padding-inline: var(--space-5); }
 }
 
 .journey__period {
   margin: 0 0 var(--space-3);
   font-family: var(--font-mono);
-  font-size: var(--fs-label);
+  font-size: var(--fs-xs);
   font-weight: 500;
   letter-spacing: var(--tracking-label);
   text-transform: uppercase;
@@ -233,7 +243,7 @@ html[data-theme="light"] .journey__plate img { filter: saturate(0.95); }
 .journey__degree {
   margin: 0;
   font-family: var(--font-display);
-  font-size: var(--fs-h2);
+  font-size: var(--journey-degree-fs);
   font-weight: 600;
   letter-spacing: var(--tracking-display);
   line-height: 1.15;
@@ -242,17 +252,17 @@ html[data-theme="light"] .journey__plate img { filter: saturate(0.95); }
 
 .journey__inst {
   margin: var(--space-2) 0 0;
-  font-size: var(--fs-lede);
+  font-size: var(--journey-inst-fs);
   line-height: 1.4;
   color: var(--text-2);
 }
 
 .journey__advisor {
   margin: var(--space-4) 0 0;
-  font-size: var(--fs-small);
+  font-size: var(--fs-body);
   color: var(--text-2);
 
-  .label { margin-right: var(--space-2); }
+  .label { margin-right: var(--space-2); font-size: var(--fs-xs); }
 }
 
 /* -------------------------------------------------------------- motion */
