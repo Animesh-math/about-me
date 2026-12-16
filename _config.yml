@@ -77,15 +77,15 @@ author:
 
 # Publication Category - The following the list of publication categories and their headings
 publication_category:
-  ongoing:
-    title: 'Ongoing Work'
-    label: 'Ongoing'
-  under_review:
-    title: 'Work Under Review'
-    label: 'Under review'
   manuscripts:
     title: 'Published Articles'
     label: 'Published'
+  under_review:
+    title: 'Work Under Review'
+    label: 'Under review'
+  ongoing:
+    title: 'Ongoing Work'
+    label: 'Ongoing'
   books:
     title: 'Books'
     label: 'Book'

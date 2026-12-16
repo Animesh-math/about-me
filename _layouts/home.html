@@ -71,7 +71,13 @@ layout: default
 {% include academic-journey.html index="02" %}
 
 <!-- ========================================================= RESEARCH -->
-{% assign pubs = site.publications | sort: "date" | reverse %}
+{% comment %} Order by category as listed in site.publication_category (published, under review, ongoing), newest first within each. {% endcomment %}
+{% assign pubs_by_date = site.publications | sort: "date" | reverse %}
+{% assign pubs = "" | split: "" %}
+{% for cat in site.publication_category %}
+  {% assign in_cat = pubs_by_date | where: "category", cat[0] %}
+  {% assign pubs = pubs | concat: in_cat %}
+{% endfor %}
 {% if pubs.size > 0 %}
 <section class="section research" aria-labelledby="research">
   <div class="container">
